@@ -4,13 +4,10 @@ permissions:
   contents: write
 
 on:
-  workflow_dispatch:          # bouton manuel — recommandé (voir README, IP datacenter)
-  schedule:
-    # 2×/jour. Volontairement rare : Amazon bloque agressivement les IP
-    # datacenter (celles de GitHub Actions), inutile de marteler.
-    - cron: "0 8,18 * * *"
+  workflow_dispatch:
+#  schedule:
+#    - cron: "0 8,18 * * *"
 
-# Évite deux runs concurrents qui commiteraient les CSV en même temps
 concurrency:
   group: amazon-tcg
   cancel-in-progress: false
